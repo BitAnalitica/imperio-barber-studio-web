@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-negro: #111111;
+  --color-negro-2: #1a1a1a;
+  --color-negro-3: #242424;
+  --color-oro: #d4a537;
+  --color-oro-claro: #e6c26a;
+  --color-oro-oscuro: #7a5c14;
+  --color-crema: #f4ebdd;
+  --color-crema-2: #ebe0cd;
+  --color-cuero: #5a3a22;
+  --color-cuero-claro: #7a5234;
+  --color-blanco: #ffffff;
+  --color-muted: #5c4a3a;
+  --font-display: var(--font-cinzel), "Cinzel", "Times New Roman", serif;
+  --font-sans: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-crema);
+  color: var(--color-negro);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-oro);
+  color: var(--color-negro);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-oro);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Imperial double frame */
+.marco {
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--color-oro) 70%, transparent);
+}
+.marco::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid color-mix(in srgb, var(--color-oro) 45%, transparent);
+  pointer-events: none;
+}
+
+.esquinas {
+  position: relative;
+}
+.esquinas::before,
+.esquinas::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: var(--color-oro);
+  pointer-events: none;
+  z-index: 2;
+}
+.esquinas::before {
+  top: 10px;
+  left: 10px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+.esquinas::after {
+  right: 10px;
+  bottom: 10px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+}
+
+.cuero {
+  background-color: var(--color-cuero);
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(0, 0, 0, 0.18), transparent 55%);
+  background-size: 5px 5px, 100% 100%;
+}
+
+.linea-oro {
+  background: linear-gradient(90deg, transparent, var(--color-oro), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
